@@ -1,0 +1,73 @@
+.upload-zone {
+  position: relative;
+  border-radius: 20px;
+  border: 1.5px dashed color-mix(in srgb, var(--brass) 60%, var(--line));
+  background:
+    radial-gradient(80% 60% at 50% 0%, rgba(255, 246, 228, 0.7), transparent 70%),
+    color-mix(in srgb, var(--panel) 80%, transparent);
+  padding: 1.8rem 1rem;
+}
+[data-theme='night'] .upload-zone { background: radial-gradient(80% 60% at 50% 0%, rgba(120, 95, 64, 0.18), transparent 70%), color-mix(in srgb, var(--panel) 85%, transparent); }
+.upload-zone:focus-within { border-color: var(--brass); }
+.upload-zone[data-dragging='true'] { border-color: var(--brass); border-style: solid; background: color-mix(in srgb, var(--brass) 12%, var(--panel)); }
+.upload-inner { display: grid; gap: 0.6rem; justify-items: center; text-align: center; }
+.cutout-toggle { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.82rem; color: var(--ink-soft); margin-top: 0.2rem; }
+
+.ascii-panel {
+  margin-top: 1rem;
+  border-radius: 16px;
+  padding: 1rem;
+  background: var(--walnut);
+  color: var(--brass-light);
+  display: grid;
+  gap: 0.5rem;
+  justify-items: center;
+  box-shadow: inset 0 1px 0 rgba(255, 226, 189, 0.16);
+}
+.ascii-panel pre {
+  margin: 0;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-size: 0.95rem;
+  letter-spacing: 0.35em;
+  color: var(--brass-light);
+}
+.ascii-bar { width: min(320px, 80%); height: 4px; border-radius: 99px; background: rgba(255, 226, 189, 0.18); overflow: hidden; }
+.ascii-bar span { display: block; height: 100%; background: var(--brass-light); transition: width 220ms ease; }
+
+.bulk-bar {
+  display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; justify-content: space-between;
+  padding: 0.55rem 0.7rem; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--panel);
+  margin-bottom: 0.7rem;
+}
+.bulk-fields { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+.bulk-fields .select { max-width: 140px; min-height: 36px; font-size: 0.8rem; }
+
+.draft-grid { display: grid; gap: 0.7rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.draft-card {
+  border: 1px solid var(--line); border-radius: 16px; background: var(--panel);
+  overflow: hidden; display: grid; grid-template-rows: auto 1fr;
+  transition: border-color 180ms, box-shadow 180ms;
+}
+.draft-card[data-selected='true'] { border-color: color-mix(in srgb, var(--brass) 55%, var(--line)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--brass) 30%, transparent); }
+.draft-preview { position: relative; height: 150px; display: grid; place-items: center; background: color-mix(in srgb, var(--line) 22%, transparent); }
+.draft-preview img { padding: 0.5rem; }
+.draft-select { position: absolute; top: 0.45rem; left: 0.45rem; background: var(--panel); border-radius: 6px; padding: 0.2rem; display: grid; place-items: center; box-shadow: var(--shadow-soft); }
+.draft-remove { position: absolute; top: 0.4rem; right: 0.4rem; border: 0; background: color-mix(in srgb, var(--panel) 85%, transparent); border-radius: 7px; width: 30px; height: 30px; display: grid; place-items: center; cursor: pointer; color: var(--ink-soft); }
+.draft-remove:hover { color: var(--danger); }
+.draft-fields { padding: 0.6rem; display: grid; gap: 0.4rem; }
+.draft-fields .input, .draft-fields .select { min-height: 38px; font-size: 0.84rem; }
+.draft-swatches { display: flex; gap: 0.25rem; }
+.draft-swatches span { width: 18px; height: 18px; border-radius: 5px; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.16); }
+.draft-fields .chip { min-height: 30px; font-size: 0.72rem; padding: 0.15rem 0.5rem; }
+
+.save-bar {
+  position: sticky; bottom: calc(64px + env(safe-area-inset-bottom));
+  margin-top: 0.8rem; padding: 0.6rem 0.75rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap;
+  border-radius: 14px; border: 1px solid var(--line-strong);
+  background: color-mix(in srgb, var(--panel) 94%, transparent);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-lift);
+}
+@media (min-width: 900px) { .save-bar { bottom: 1rem; } }

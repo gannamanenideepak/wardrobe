@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="50 114 150 118" width="240" height="320" role="img">
+  <defs>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#2a1d14" flood-opacity="0.32"/>
+    </filter>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.14"/>
+      <stop offset="0.55" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.07"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#soft)" opacity="1">
+    
+    <path d="M58 194c0-40 28-70 62-70s62 30 62 70z" fill="#2c3e58"/>
+    <path d="M120 124v70" stroke="#0a1c36" stroke-width="1.2" opacity="0.45"/>
+    <path d="M84 194c0-30 16-54 36-62M156 194c0-30-16-54-36-62" fill="none" stroke="#0a1c36" stroke-width="1" opacity="0.3"/>
+    <path d="M58 194h112c18 0 32 8 38 20 4 8-2 14-12 14H96c-20 0-38-16-38-34z" fill="#465872"/>
+    <path d="M58 194h112c18 0 32 8 38 20" fill="none" stroke="#0a1c36" stroke-width="1.2" opacity="0.35"/>
+    <circle cx="120" cy="134" r="4" fill="#9b9e9f" stroke="#0a1c36" stroke-width="1"/>
+    <rect x="0" y="0" width="240" height="320" fill="url(#sheen)" style="mix-blend-mode:soft-light"/>
+  </g>
+</svg>
